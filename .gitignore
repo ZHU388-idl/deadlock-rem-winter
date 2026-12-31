@@ -1,0 +1,8 @@
+Source/Rebuild/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.lnk
+Thumbs.db
+.DS_Store
+Rem_Render.png

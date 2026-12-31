@@ -1,0 +1,45 @@
+﻿REM    /    冬夜送魂人    ·    V2
+The Midwinter Watch    ·    《Deadlock》圣诞主题同人静态模型
+
+离午夜还有五分钟，Rem 把脸往枕头里埋了埋。小跟班还醒着，正陪他一起守着那颗亮着绿光的灵魂球。
+
+查看模型
+用 Blender 4.5.3 LTS 打开 Rem_Winter_v2.blend。睡衣纹样和夜景均已打包在工程里。
+按住鼠标中键旋转，滚轮缩放，Shift 加中键平移。按 Z 选择「材质预览」可看睡衣花纹。按 F12 渲染带有夜景和光晕的主视角。
+要切换视角，请在右上角大纲视图展开集合 09，选中相机后按 Ctrl 加小键盘 0。01 至 07 依次为主视角、背面、侧面、正面、半身、握烛和抱枕。
+大纲视图中的集合 01 至 05 分别包含头部、圣诞帽、身体、睡衣、双手与随身物件。06 是 Big Ball，07 是小跟班，08 是覆雪钟盘底座，09 是摄影棚，10 是枕头。可以用各组的空物体整体移动相应配饰。
+
+第二版造型
+01  按实机画面重建巨型 Big Ball，包含银色镂空球壳、绿色发光内核、四组三辐转轮及上下端盖。皮肩带把它挂在 Rem 身后。
+02  恢复深蓝色软枕，做出方形滚边、白色八角星和四角流苏。脸颊与手指接触的地方略微下陷。
+03  调整持烛侧的肘部、袖口和手腕。拇指从上方压住黄铜提环，另外三指从侧面包住环柄。
+04  参考冬季活动实机截图，保留红软帽、白帽边与小绒球，帽尖顺着歪头方向垂下。
+05  调圆脸颊，让 Rem 歪头依偎在枕头上，保留小跟班与同款小红帽。
+06  眼洞、发光内壁、喙与嘴缝都建在同一个连续封闭的面部网格上。可看 Rem_Clay.png 检查去除发光后的凹陷轮廓。
+
+文件
+Rem_Winter_v2.blend    分部件可编辑工程，含场景灯光、相机和合成设置
+Rem_Winter_v2.glb      静态通用模型，含 17 个网格、41 种材质、777,046 个三角面及内嵌睡衣贴图
+Rem_Hero.png           2048 × 2048    主视觉
+Rem_Details.png        2428 × 698     枕头、面部、手势和灵魂球对照
+Rem_Back.png           1600 × 1600    背面
+Rem_Front.png          1600 × 1600    正面
+Rem_Profile.png        1440 × 1440    侧面
+Rem_Portrait.png       1680 × 1680    半身
+Rem_Grip.png           1300 × 1300    握烛手部
+Rem_Pillow.png         1300 × 1300    枕头与面部
+Rem_Clay.png           1320 × 1320    关闭发光和纹理后的面部白模
+Rem_Cutout.png         1800 × 1800    透明背景，无底座，保留小跟班
+
+制作说明
+角色原型为 Valve《Deadlock》的 Rem。造型参考 Rem Reference Sheet、实机灵魂球画面及 Deadlock.one 冬季活动报道中的节日截图。本作根据参考画面自行建模，使用固定姿态，未做骨骼绑定或游戏内替换文件。
+GLB 供其他 3D 查看器使用，已合并部分小零件。夜景、棚灯、布料微表面和光晕合成保留在 Blender 工程里。不同查看器的灯光与发光效果会有差异。
+
+从脚本重建
+Source 中附有建模、渲染和检查脚本。下面的命令在本目录执行。将 blender 替换为 Blender 4.5.3 可执行文件的路径即可。新文件写入 Source/Rebuild，重复执行会更新该文件夹中的同名输出。
+blender --background --factory-startup --python-exit-code 1 --python Source/core.py -- make
+blender --background --factory-startup --python-exit-code 1 --python Source/shots.py -- Hero Back Front Profile Portrait Grip Pillow
+blender --background --factory-startup --python-exit-code 1 --python Source/cutout.py
+blender --background --factory-startup --python-exit-code 1 --python Source/clay.py
+blender --background --factory-startup --python-exit-code 1 --python Source/roundtrip.py
+Rem_Details.png 由四张渲染图另行裁切排版。
